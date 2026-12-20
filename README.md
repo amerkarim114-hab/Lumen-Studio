@@ -5,7 +5,7 @@ Catmull-Rom curve LUTs, convolution filters, undo history and PNG export. No dep
 no server, no upload.
 
 - **Live (GitHub Pages):** https://amerkarim114-hab.github.io/Lumen-Studio/
-- **Live (Vercel):** https://lumen-studio-ak.vercel.app/
+- **Vercel:** https://lumen-studio-amoura1.vercel.app/ (deployment protection pending)
 - **Author:** Eng Amer Karim — https://eng-amer-karim.vercel.app/
 
 ## What it does
