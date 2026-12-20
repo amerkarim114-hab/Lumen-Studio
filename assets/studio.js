@@ -104,7 +104,9 @@ function render() {
   ctx.putImageData(new ImageData(new Uint8ClampedArray(data), doc.w, doc.h), 0, 0);
   $('#st-size').textContent = `${doc.w} × ${doc.h}`;
   $('#st-layers').textContent = doc.layers.length;
-  $('#hint').hidden = true;
+  const hint = $('#hint');
+  hint.hidden = true;
+  hint.style.display = 'none';
   $('#btn-export').disabled = false;
   renderLayers();
   drawCurves();
