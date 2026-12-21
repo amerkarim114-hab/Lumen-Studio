@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lumen Studio — Eng Amer Karim | محرّر صور بطبقات</title>
+<meta name="description" content="Lumen Studio — محرّر صور في المتصفح بطبقات وأنماط دمج ومنحنيات وفلاتر حقيقية على البكسل. مشروع من مشاريع Eng Amer Karim." />
+<meta name="author" content="Eng Amer Karim · AK125">
+<meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23c8f751'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/editor.css" />
+<meta name="ak125" content="Eng Amer Karim · AK125">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","alternateName":["عامر كريم","بشمهندس عامر كريم","Amer Karim"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://huggingface.co/AmerKarim114","https://www.youtube.com/@Elfolazy","https://www.facebook.com/eng.amer.karim.eg","https://www.facebook.com/profile.php?id=61578585251102","https://sites.google.com/view/engamerkarim","https://amerkarim114-hab.github.io/Amer-Projects-Index/"]}</script>
+</head>
+<body data-theme="dark">
+
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="32" height="32" class="mark"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="currentColor"/></svg>
+    <div><strong>Lumen Studio</strong><span data-i18n="tagline">محرّر صور بطبقات — داخل المتصفح</span></div>
+  </div>
+  <div class="tools-row">
+    <label class="btn ghost small" for="file-input" data-i18n="open">افتح صورة</label>
+    <input id="file-input" type="file" accept="image/*" hidden />
+    <button class="btn ghost small" id="btn-demo" data-i18n="demo">صورة تجربة</button>
+    <button class="btn ghost small" id="btn-undo" data-i18n="undo" disabled>تراجع</button>
+    <button class="btn ghost small" id="btn-redo" data-i18n="redo" disabled>إعادة</button>
+    <button class="btn primary small" id="btn-export" data-i18n="export" disabled>تصدير PNG</button>
+  </div>
+  <div class="identity">
+    <div><strong>Eng Amer Karim</strong><span data-i18n="role">باني المشروع</span></div>
+    <img src="assets/amer.png" alt="Eng Amer Karim" width="40" height="40" />
+  </div>
+</header>
+
+<div class="strip">
+  <button class="chip" id="btn-lang">EN</button>
+  <button class="chip" id="btn-theme">☾</button>
+  <a class="chip" href="docs.html" data-i18n="docs">التوثيق</a>
+</div>
+
+<main class="workspace">
+  <aside class="panel layers">
+    <h2 data-i18n="layers">الطبقات</h2>
+    <ul id="layer-list"></ul>
+    <div class="panel-actions">
+      <button class="mini" id="btn-add-layer" data-i18n="addLayer">+ طبقة لون</button>
+      <button class="mini" id="btn-dup" data-i18n="duplicate">تكرار</button>
+      <button class="mini" id="btn-del" data-i18n="delete">حذف</button>
+    </div>
+    <label class="field"><span data-i18n="blend">نمط الدمج</span>
+      <select id="sel-blend">
+        <option value="normal" data-i18n="bNormal">عادي</option>
+        <option value="multiply" data-i18n="bMultiply">ضرب</option>
+        <option value="screen" data-i18n="bScreen">شاشة</option>
+        <option value="overlay" data-i18n="bOverlay">تراكب</option>
+        <option value="difference" data-i18n="bDiff">فرق</option>
+      </select>
+    </label>
+    <label class="range"><span data-i18n="opacity">الشفافية</span><input id="rng-opacity" type="range" min="0" max="100" value="100" /><output id="out-opacity">100%</output></label>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-head">
+      <strong id="doc-name" data-i18n="noDoc">لا توجد صورة</strong>
+      <span id="doc-meta">—</span>
+    </div>
+    <div class="canvas-holder" id="holder">
+      <canvas id="cv"></canvas>
+      <div class="hint" id="hint">
+        <svg viewBox="0 0 24 24" width="38" height="38"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <p data-i18n="hint">افتح صورة أو جرّب صورة التجربة</p>
+      </div>
+    </div>
+    <div class="stage-foot">
+      <div class="stats">
+        <div><span data-i18n="sSize">المقاس</span><b id="st-size">—</b></div>
+        <div><span data-i18n="sLayers">طبقات</span><b id="st-layers">—</b></div>
+        <div><span data-i18n="sOp">آخر عملية</span><b id="st-op">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel adjust">
+    <h2 data-i18n="adjust">الضبط</h2>
+    <div class="group">
+      <label class="range"><span data-i18n="brightness">الإضاءة</span><input id="rng-bright" type="range" min="-100" max="100" value="0" /><output>0</output></label>
+      <label class="range"><span data-i18n="contrast">التباين</span><input id="rng-contrast" type="range" min="-100" max="100" value="0" /><output>0</output></label>
+      <label class="range"><span data-i18n="saturation">التشبّع</span><input id="rng-sat" type="range" min="-100" max="100" value="0" /><output>0</output></label>
+      <label class="range"><span data-i18n="hue">إزاحة اللون</span><input id="rng-hue" type="range" min="-180" max="180" value="0" /><output>0</output></label>
+      <button class="btn ghost wide" id="btn-apply" data-i18n="apply">طبّق على الطبقة</button>
+    </div>
+
+    <h2 data-i18n="curves">المنحنيات</h2>
+    <canvas id="cv-curves" width="260" height="150"></canvas>
+    <div class="curves-actions">
+      <select id="sel-channel">
+        <option value="rgb" data-i18n="chRGB">كل القنوات</option>
+        <option value="r">R</option><option value="g">G</option><option value="b">B</option>
+      </select>
+      <button class="mini" id="btn-curve-reset" data-i18n="reset">تصفير</button>
+    </div>
+
+    <h2 data-i18n="filters">الفلاتر</h2>
+    <div class="filters">
+      <button class="mini" data-filter="gray" data-i18n="fGray">رمادي</button>
+      <button class="mini" data-filter="sepia" data-i18n="fSepia">سيبيا</button>
+      <button class="mini" data-filter="invert" data-i18n="fInvert">عكس</button>
+      <button class="mini" data-filter="blur" data-i18n="fBlur">تنعيم</button>
+      <button class="mini" data-filter="sharpen" data-i18n="fSharp">وضوح</button>
+      <button class="mini" data-filter="edge" data-i18n="fEdge">حدود</button>
+      <button class="mini" data-filter="noise" data-i18n="fNoise">ضوضاء</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div><strong>Lumen Studio</strong><span data-i18n="foot">مشروع من مشاريع Eng Amer Karim</span></div>
+  <div class="links">
+    <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener" data-i18n="hub">الموقع الرئيسي</a>
+    <a href="docs.html" data-i18n="docs">التوثيق</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/studio.js"></script>
+
+<div class="ak125-about" hidden><a href="https://eng-amer-karim.vercel.app/">عن عامر كريم · AK125</a></div>
+</body>
+</html>
